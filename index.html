@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email confirmé</title>
+<style>
+  :root{
+    --bg1:#f8fbff;
+    --bg2:#eef4ff;
+    --card:#ffffff;
+    --text:#1f2a37;
+    --muted:#5f6b7a;
+    --green:#39b86f;
+    --green-dark:#239455;
+    --blue:#6c8cff;
+    --pink:#ff7eb6;
+    --gold:#ffcf5a;
+    --shadow:0 20px 50px rgba(29, 53, 87, 0.12);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:Arial, Helvetica, sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(108,140,255,0.18), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(255,126,182,0.14), transparent 28%),
+      linear-gradient(135deg,var(--bg1),var(--bg2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    padding:24px;
+  }
+
+  .confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+
+  .piece{
+    position:absolute;
+    top:-20px;
+    width:10px;
+    height:18px;
+    opacity:0.9;
+    animation:fall linear infinite;
+    border-radius:3px;
+  }
+
+  .piece:nth-child(4n){background:var(--blue);}
+  .piece:nth-child(4n+1){background:var(--pink);}
+  .piece:nth-child(4n+2){background:var(--gold);}
+  .piece:nth-child(4n+3){background:var(--green);}
+
+  @keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg); opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(110vh) rotate(720deg); opacity:0.95;}
+  }
+
+  .card{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:560px;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-radius:28px;
+    padding:42px 34px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.65);
+    animation:popIn 0.8s ease;
+  }
+
+  @keyframes popIn{
+    0%{transform:translateY(18px) scale(0.96); opacity:0;}
+    100%{transform:translateY(0) scale(1); opacity:1;}
+  }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#eefaf3;
+    color:var(--green-dark);
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:18px;
+    animation:floaty 3s ease-in-out infinite;
+  }
+
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-4px);}
+  }
+
+  .icon{
+    width:96px;
+    height:96px;
+    margin:0 auto 22px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--green),#62d690);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 14px 35px rgba(57,184,111,0.28);
+    animation:celebrate 1.8s ease-in-out infinite;
+  }
+
+  @keyframes celebrate{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.06);}
+  }
+
+  .icon svg{
+    width:46px;
+    height:46px;
+    color:white;
+  }
+
+  h1{
+    margin:0 0 14px;
+    font-size:32px;
+    color:var(--text);
+    line-height:1.2;
+  }
+
+  .lead{
+    margin:0 auto;
+    max-width:430px;
+    color:var(--muted);
+    font-size:17px;
+    line-height:1.7;
+  }
+
+  .highlight{
+    margin:24px 0 0;
+    padding:18px 20px;
+    background:linear-gradient(135deg, rgba(108,140,255,0.08), rgba(255,126,182,0.08));
+    border-radius:18px;
+    color:#334155;
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  .highlight strong{
+    color:#1e293b;
+  }
+
+  .fun-note{
+    margin-top:18px;
+    font-size:15px;
+    color:#4b5563;
+  }
+
+  .fun-note span{
+    font-weight:700;
+    color:var(--green-dark);
+  }
+
+  .small{
+    margin-top:24px;
+    font-size:13px;
+    color:#8a94a3;
+  }
+
+  .stars{
+    position:absolute;
+    inset:auto 0 18px 0;
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    opacity:0.55;
+    font-size:18px;
+  }
+
+  @media (max-width:560px){
+    .card{padding:34px 22px; border-radius:24px;}
+    h1{font-size:27px;}
+    .lead{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti" id="confetti"></div>
+
+<div class="card">
+  <div class="badge">🎉 Validation réussie</div>
+
+  <div class="icon">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+  </div>
+
+  <h1>Email confirmé avec succès ✅</h1>
+
+  <p class="lead">
+    Votre adresse email a bien été confirmée.
+    Merci pour votre inscription, votre compte est maintenant prêt.
+  </p>
+
+  <div class="highlight">
+    Vous pouvez retourner dans l’application et vous connecter normalement.<br>
+    <strong>Promis, la meilleure kiné n’attend plus que vous.</strong>
+  </div>
+
+  <p class="fun-note">
+    Petit moment officiel : <span>vous faites maintenant partie de l’aventure</span>.
+  </p>
+
+  <p class="small">
+    Vous pouvez fermer cette page en toute tranquillité.
+  </p>
+
+  <div class="stars">✨ ⭐ ✨</div>
+</div>
+
+<script>
+  const confetti = document.getElementById('confetti');
+  const piecesCount = 70;
+
+  for (let i = 0; i < piecesCount; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.animationDuration = (4 + Math.random() * 4) + 's';
+    piece.style.animationDelay = (Math.random() * 2) + 's';
+    piece.style.transform = `translateY(-10vh) rotate(${Math.random() * 360}deg)`;
+    piece.style.opacity = 0.7 + Math.random() * 0.3;
+
+    const size = 8 + Math.random() * 8;
+    piece.style.width = size + 'px';
+    piece.style.height = (size * 1.6) + 'px';
+
+    confetti.appendChild(piece);
+  }
+</script>
+
+</body>
+</html>
